@@ -14,7 +14,7 @@ Sender: bounces@mail.zetalliance.org
 On the CLI:
 
      yum install epel-release
-     yum install python-pymilter supervisor
+     yum install python-pip supervisor
 
      mkdir - p /opt/zimbra_mailinglists_milter
      cd /opt/zimbra_mailinglists_milter
