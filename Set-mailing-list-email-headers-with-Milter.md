@@ -25,6 +25,7 @@ Then use your favorite editor (nano/vim) and open `/opt/zimbra_mailinglists_milt
 
 If you are satisfied, you can enable and start the service.
 
+     chmod +rx /opt/zimbra_mailinglists_milter/zimbra_mailinglists_milter.py
      systemctl start supervisord 
      systemctl enable supervisord
      tail -f /var/log/supervisor/supervisord.log
