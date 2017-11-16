@@ -15,6 +15,8 @@ On the CLI:
 
      yum install epel-release
      yum install python-pip supervisor
+     pip install --upgrade pip     
+     pip install python-libmilter
 
      mkdir - p /opt/zimbra_mailinglists_milter
      cd /opt/zimbra_mailinglists_milter
