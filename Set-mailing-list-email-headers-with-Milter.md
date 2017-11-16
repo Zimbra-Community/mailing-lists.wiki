@@ -4,12 +4,12 @@ By default Zimbra distribution lists do not set appropriate e-mail headers. This
 
 The following headers will be added/replaced:
 
-Reply-To: testdl@mail.zetalliance.org
-Precedence: list
-List-Id: testdl@mail.zetalliance.org
-List-Post: <mailto:testdl@mail.zetalliance.org>
-Errors-To: bounces@mail.zetalliance.org
-Sender: bounces@mail.zetalliance.org
+Reply-To: testdl@mail.zetalliance.org  
+Precedence: list  
+List-Id: testdl@mail.zetalliance.org  
+List-Post: <mailto:testdl@mail.zetalliance.org>  
+Errors-To: bounces@mail.zetalliance.org  
+Sender: bounces@mail.zetalliance.org  
 
 On the CLI:
 
