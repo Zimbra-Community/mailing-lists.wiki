@@ -3,6 +3,7 @@ This wiki page shows how to work around the problem of mail going to junk/spam f
 By default Zimbra distribution lists do not set appropriate e-mail headers. This wiki page shows how to use Milter (a Python based extension for Postfix) to add/replace some headers to make Zimbra distribution lists act as mailing lists. In addition it is showed how you can enforce posting restrictions.
 
 The following headers will be added/replaced:
+
 Reply-To: testdl@mail.zetalliance.org
 Precedence: list
 List-Id: testdl@mail.zetalliance.org
