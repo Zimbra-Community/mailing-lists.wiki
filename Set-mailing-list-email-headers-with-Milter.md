@@ -14,7 +14,7 @@ Sender: bounces@mail.zetalliance.org
 On the CLI:
 
      yum install epel-release
-     yum install python-pip supervisor
+     yum install python-pip supervisor python-pymilter
      pip install --upgrade pip     
      pip install python-libmilter
 
@@ -39,7 +39,7 @@ If it works, enable it for Zimbra:
 
      su - zimbra
      zmprov ms `zmhostname` zimbraMtaSmtpdMilters inet:127.0.0.1:5000
-     #don't need this zmprov ms `zmhostname` zimbraMilterBindPort 5000
+     zmprov ms `zmhostname` zimbraMilterBindPort 5000
      zmprov ms `zmhostname` zimbraMilterServerEnabled TRUE
      zmmtactl reload
 
