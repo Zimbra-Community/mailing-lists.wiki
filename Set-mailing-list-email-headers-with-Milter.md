@@ -1,3 +1,4 @@
+# Set mailing list e-mail headers with Milter
 This wiki page shows how to work around the problem of mail going to junk/spam folder for external recipients of Zimbra distribution lists.
 
 By default Zimbra distribution lists do not set appropriate e-mail headers. This wiki page shows how to set-up Milter (a Python based extension for Postfix). Basically what Milter is set-up to do is filter the original message and discard it. Before discarding, it takes some headers and the body from the original mail and place them in a new mail and use sendmail to pass it to the DL.
@@ -41,27 +42,12 @@ If it works, enable it for Zimbra:
      su - zimbra
      zmprov ms `zmhostname` zimbraMtaSmtpdMilters inet:127.0.0.1:5000
      zmprov ms `zmhostname` zimbraMtaNonSmtpdMilters inet:127.0.0.1:5000
-     zmprov ms `zmhostname` zimbraMilterBindPort 5000
      zmprov ms `zmhostname` zimbraMilterServerEnabled TRUE
-     zmmtactl reload
+     zmmtactl restart
+
+     postconf smtpd_milters
+     smtpd_milters = inet:127.0.0.1:5000, inet:127.0.0.1:7026
 
 Try sending some emails and:
 
      tail -f /var/log/zimbra_mailinglists_milter.log
-
-In case Zimbra says the MTA is not running:
-
-De above settings make Zimbra think it has the built-in Milter running as well, when in fact it is not. 
-At this time I do not know the proper way to configure this. One work-around is, commenting out a section in zmmilterctl:
-
-     nano /opt/zimbra/bin/zmmilterctl
-       status)
-         echo -n "Milter server is "
-     #    checkrunning
-     #    if [ $running = 0 ]; then
-     #      echo "not running."
-     #      exit 1
-     #    else
-           echo "running."
-           exit 0
-     #    fi
